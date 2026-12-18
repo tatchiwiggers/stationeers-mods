@@ -81,6 +81,21 @@
     border-radius:50%; background:rgba(232,163,61,.14); border:1px solid rgba(232,163,61,.4);
     color:var(--orange); display:grid; place-items:center; font-size:13px; font-weight:700}
   @media(min-width:680px){ .tag{font-size:19px} h1{font-size:40px} }
+
+  /* twitch + download buttons */
+  .watch{margin:18px 0 0; font-size:15px}
+  .watch a{display:inline-flex; align-items:center; gap:8px; color:#c6b3ff;
+    background:rgba(145,70,255,.12); border:1px solid rgba(145,70,255,.45);
+    border-radius:999px; padding:7px 16px; font-weight:600}
+  .watch a:hover{text-decoration:none; background:rgba(145,70,255,.2)}
+  .dl{margin-top:18px}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px;
+    border-radius:9px; padding:9px 16px; border:1px solid var(--edge); color:var(--head);
+    background:var(--panel2)}
+  .btn:hover{text-decoration:none; border-color:var(--orange); color:var(--orange)}
+  .btn.primary{background:rgba(232,163,61,.14); border-color:rgba(232,163,61,.5); color:var(--orange)}
+  .btn.primary:hover{background:rgba(232,163,61,.22)}
+  footer .flinks{margin:12px 0 4px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -90,6 +105,7 @@
     <div class="badge">Stationeers · Mods</div>
     <h1>Base Analytics &amp; Python Unit</h1>
     <p class="tag">Two beginner-friendly mods for <b>Stationeers</b>: one watches your base and tells you what's wrong in plain English, the other lets you write <b>Python</b> on your in-game circuits.</p>
+    <p class="watch"><a href="https://twitch.tv/supertatchi" target="_blank" rel="noopener">🎥 Live on Twitch — twitch.tv/supertatchi</a></p>
   </header>
 
   <p class="lead">Stationeers is a brilliant survival game, and a brutally hard one to learn. These two mods take the two biggest walls new players hit — <b>"what is going wrong?"</b> and <b>"how do I automate this?"</b> — and make them approachable, without playing the game for you.</p>
@@ -108,6 +124,7 @@
       <li><b>Web dashboard</b> — the full picture in your browser on a second screen (see below).</li>
     </ul>
     <div class="note">🚫 <b>No cheating, no spoilers.</b> It never builds, fixes or changes anything, and it only knows what the game's own Stationpedia knows. You still decide, build and learn.</div>
+    <div class="dl"><a class="btn primary" href="https://github.com/tatchiwiggers/stationeers-base-analytics-WIP/releases/latest" target="_blank" rel="noopener">⬇ Download Base Analytics</a></div>
   </div>
 
   <!-- ================= PYTHON UNIT ================= -->
@@ -122,6 +139,7 @@
       <li><b>The editor understands it</b> — your Python is colour-highlighted in the in-game code editor, not flagged as broken.</li>
     </ul>
     <div class="note">Example: a solar panel that tracks the sun is just two lines of Python instead of a screen of assembly.</div>
+    <div class="dl"><a class="btn primary" href="https://github.com/tatchiwiggers/stationeers-python-unit-WIP/releases/latest" target="_blank" rel="noopener">⬇ Download Python Unit</a></div>
   </div>
 
   <!-- ================= DASHBOARDS / BLUEPRINTS ================= -->
@@ -170,6 +188,11 @@
   </figure>
 
   <footer>
+    <div class="flinks">
+      <a href="https://twitch.tv/supertatchi" target="_blank" rel="noopener">🎥 twitch.tv/supertatchi</a>
+      <a href="https://github.com/tatchiwiggers/stationeers-base-analytics-WIP/releases/latest" target="_blank" rel="noopener">⬇ Base Analytics</a>
+      <a href="https://github.com/tatchiwiggers/stationeers-python-unit-WIP/releases/latest" target="_blank" rel="noopener">⬇ Python Unit</a>
+    </div>
     Base Analytics &amp; Python Unit · Stationeers mods · Windows · single player<br>
     Made for new players who want to <b>keep playing</b> instead of reading the wiki.
   </footer>
