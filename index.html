@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stationeers Mods — Base Analytics &amp; Python Unit</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c222b; --edge:#2a313c;
+    --text:#c9d1d9; --muted:#8b949e; --head:#f0f3f6;
+    --orange:#e8a33d; --green:#3fb950; --blue:#58a6ff; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px 72px}
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* header */
+  header{padding:46px 0 10px; text-align:center}
+  .badge{display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--orange); border:1px solid var(--edge); border-radius:999px; padding:4px 12px; margin-bottom:16px}
+  h1{font-size:34px; line-height:1.15; margin:.1em 0 .25em; color:var(--head); letter-spacing:-.01em}
+  .tag{font-size:18px; color:var(--muted); max-width:640px; margin:0 auto}
+
+  /* sections */
+  h2{font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+    margin:52px 0 16px; font-weight:600}
+  .lead{font-size:17px}
+
+  /* cards */
+  .card{background:var(--panel); border:1px solid var(--edge); border-radius:14px; padding:22px 24px; margin:14px 0}
+  .card h3{margin:0 0 4px; font-size:20px; color:var(--head); display:flex; align-items:center; gap:10px}
+  .card .sub{color:var(--muted); font-size:14px; margin:0 0 14px}
+  .ico{width:30px; height:30px; display:grid; place-items:center; border-radius:8px; font-size:17px; flex:0 0 auto}
+  .i-ba{background:rgba(232,163,61,.14); border:1px solid rgba(232,163,61,.4)}
+  .i-py{background:rgba(88,166,255,.14); border:1px solid rgba(88,166,255,.4)}
+  ul.feat{margin:0; padding:0; list-style:none}
+  ul.feat li{padding:7px 0 7px 26px; position:relative; border-top:1px solid var(--edge)}
+  ul.feat li:first-child{border-top:0}
+  ul.feat li::before{content:"›"; position:absolute; left:4px; top:7px; color:var(--orange); font-weight:700}
+  ul.feat b{color:var(--head); font-weight:600}
+  .note{background:var(--panel2); border-left:3px solid var(--orange); border-radius:0 8px 8px 0;
+    padding:10px 14px; margin-top:16px; font-size:14px; color:var(--muted)}
+
+  /* servers */
+  .servers{display:grid; gap:12px; grid-template-columns:1fr}
+  .srv{display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px solid var(--edge);
+    border-radius:12px; padding:16px 18px}
+  .srv .dot{width:10px; height:10px; border-radius:50%; margin-top:8px; flex:0 0 auto}
+  .d-g{background:var(--green)} .d-o{background:var(--orange)} .d-b{background:var(--blue)}
+  .srv .body{flex:1; min-width:0}
+  .srv .url{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--orange);
+    background:rgba(232,163,61,.10); border:1px solid rgba(232,163,61,.25); border-radius:6px; padding:1px 7px}
+  .srv h4{margin:0 0 3px; font-size:16px; color:var(--head)}
+  .srv p{margin:5px 0 0; font-size:14px; color:var(--muted)}
+
+  /* figures */
+  figure{margin:20px 0 0}
+  figure img{width:100%; display:block; border:1px solid var(--edge); border-radius:12px}
+  figcaption{color:var(--muted); font-size:13px; text-align:center; margin-top:8px}
+
+  /* screenshot placeholder */
+  .shot-ph{border:1.5px dashed var(--edge); border-radius:12px; background:var(--panel);
+    text-align:center; padding:40px 20px; color:var(--muted)}
+  .shot-ph .big{font-size:28px; display:block; margin-bottom:8px; opacity:.7}
+  .shot-ph small{display:block; margin-top:6px; font-size:12px; opacity:.8}
+
+  footer{margin-top:56px; padding-top:22px; border-top:1px solid var(--edge); color:var(--muted); font-size:14px; text-align:center}
+  .steps{counter-reset:s; margin:0; padding:0; list-style:none}
+  .steps li{counter-increment:s; position:relative; padding:8px 0 8px 40px; border-top:1px solid var(--edge)}
+  .steps li:first-child{border-top:0}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:7px; width:26px; height:26px;
+    border-radius:50%; background:rgba(232,163,61,.14); border:1px solid rgba(232,163,61,.4);
+    color:var(--orange); display:grid; place-items:center; font-size:13px; font-weight:700}
+  @media(min-width:680px){ .tag{font-size:19px} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">Stationeers · Mods</div>
+    <h1>Base Analytics &amp; Python Unit</h1>
+    <p class="tag">Two beginner-friendly mods for <b>Stationeers</b>: one watches your base and tells you what's wrong in plain English, the other lets you write <b>Python</b> on your in-game circuits.</p>
+  </header>
+
+  <p class="lead">Stationeers is a brilliant survival game, and a brutally hard one to learn. These two mods take the two biggest walls new players hit — <b>"what is going wrong?"</b> and <b>"how do I automate this?"</b> — and make them approachable, without playing the game for you.</p>
+
+  <!-- ================= BASE ANALYTICS ================= -->
+  <h2>Mod 1 — The base mentor</h2>
+  <div class="card">
+    <h3><span class="ico i-ba">🩺</span> Base Analytics</h3>
+    <p class="sub">A friendly mentor that reads your base while you play and explains what it sees.</p>
+    <ul class="feat">
+      <li><b>In-game panel (press F8)</b> — a base health score, your power at a glance, your top things to fix, and what to build next.</li>
+      <li><b>Pop-up alerts</b> — a small corner notice the moment something goes wrong: low oxygen, a leak, a burst pipe, a storm coming.</li>
+      <li><b>Plain-English "why"</b> — every warning says what's happening <i>and</i> why it matters, so next time you spot it yourself.</li>
+      <li><b>Points at the exact thing</b> — names the specific battery, pump or machine and tells you where it is: "14 m north-east, 3 m below you."</li>
+      <li><b>Planet-aware advice</b> — it knows the Moon's storms do no damage but Mars' dust storms do, and only nags you to storm-proof where it matters.</li>
+      <li><b>Web dashboard</b> — the full picture in your browser on a second screen (see below).</li>
+    </ul>
+    <div class="note">🚫 <b>No cheating, no spoilers.</b> It never builds, fixes or changes anything, and it only knows what the game's own Stationpedia knows. You still decide, build and learn.</div>
+  </div>
+
+  <!-- ================= PYTHON UNIT ================= -->
+  <h2>Mod 2 — Python on your circuits</h2>
+  <div class="card">
+    <h3><span class="ico i-py">🐍</span> Python Unit</h3>
+    <p class="sub">Write Python instead of the game's hard-to-learn IC10 assembly language.</p>
+    <ul class="feat">
+      <li><b>Real Python, in-game</b> — <code>if</code>/<code>while</code>/<code>for</code>, math, functions, and memory that survives between ticks — reading and writing your devices.</li>
+      <li><b>A new buildable item</b> — the <b>Python Unit</b> looks like a normal IC Housing but runs its chip as Python with no setup.</li>
+      <li><b>Or use any IC Housing</b> — just start your code with <code>#python</code> and that housing switches to Python.</li>
+      <li><b>The editor understands it</b> — your Python is colour-highlighted in the in-game code editor, not flagged as broken.</li>
+    </ul>
+    <div class="note">Example: a solar panel that tracks the sun is just two lines of Python instead of a screen of assembly.</div>
+  </div>
+
+  <!-- ================= DASHBOARDS / BLUEPRINTS ================= -->
+  <h2>The dashboards &amp; base blueprints</h2>
+  <p>While the game runs, Base Analytics also serves a few pages you open in your <b>web browser</b> — great on a second monitor or an overlay. These are the three addresses:</p>
+
+  <div class="servers">
+    <div class="srv">
+      <span class="dot d-g"></span>
+      <div class="body">
+        <h4>Live dashboard &amp; data <span class="url">localhost:8780</span></h4>
+        <p>The full base read-out straight from the running mod: health score, alerts, power, life support and diagnostics.</p>
+      </div>
+    </div>
+    <div class="srv">
+      <span class="dot d-o"></span>
+      <div class="body">
+        <h4>Interactive base blueprint <span class="url">localhost:8781</span></h4>
+        <p>A click-through base layout that shows a checklist for each room <b>and its live readings</b> from your actual base.</p>
+      </div>
+    </div>
+    <div class="srv">
+      <span class="dot d-b"></span>
+      <div class="body">
+        <h4>Beginner base guide <span class="url">localhost:8781/beginner.html</span></h4>
+        <p>A simple "build this first" plan tuned to the planet you're on — the Moon, Mars and more.</p>
+      </div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="img/beginner.png" alt="Beginner base guide showing the Moon: planet facts, a suggested room layout, and a build order.">
+    <figcaption>The beginner guide — planet facts, a suggested layout, and a step-by-step build order (here: the Moon).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="img/interactive.png" alt="Interactive base blueprint for Mars with live base readings streaming from the mod.">
+    <figcaption>The interactive blueprint — click any room to see what to build and its live readings (air, pressure, O₂, power…).</figcaption>
+  </figure>
+
+  <h2>Inside the game (F8 panel)</h2>
+  <p>This is what you see without leaving the game — one key brings up your base's vital signs:</p>
+  <div class="shot-ph">
+    <span class="big">📷</span>
+    In-game F8 panel screenshot goes here
+    <small>(the Overview tab — health grade + top things to fix)</small>
+  </div>
+
+  <footer>
+    Base Analytics &amp; Python Unit · Stationeers mods · Windows · single player<br>
+    Made for new players who want to <b>keep playing</b> instead of reading the wiki.
+  </footer>
+
+</div>
+</body>
+</html>
