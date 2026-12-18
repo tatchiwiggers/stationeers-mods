@@ -64,6 +64,8 @@
   figure{margin:20px 0 0}
   figure img{width:100%; display:block; border:1px solid var(--edge); border-radius:12px}
   figcaption{color:var(--muted); font-size:13px; text-align:center; margin-top:8px}
+  /* the F8 panel is tall & narrow — don't blow it up to full width */
+  figure.shot-narrow img{width:auto; max-width:min(100%,400px); margin:0 auto}
 
   /* screenshot placeholder */
   .shot-ph{border:1.5px dashed var(--edge); border-radius:12px; background:var(--panel);
@@ -162,11 +164,10 @@
 
   <h2>Inside the game (F8 panel)</h2>
   <p>This is what you see without leaving the game — one key brings up your base's vital signs:</p>
-  <div class="shot-ph">
-    <span class="big">📷</span>
-    In-game F8 panel screenshot goes here
-    <small>(the Overview tab — health grade + top things to fix)</small>
-  </div>
+  <figure class="shot-narrow">
+    <img src="img/f8-panel.png" alt="The in-game F8 panel, Overview tab: a 65 C base health grade, a power summary, air and pipes, your vitals, a numbered Fix Now list with distances, and Build Next suggestions.">
+    <figcaption>The F8 panel, in-game — a health grade, what to fix first (each with a distance to walk), and what to build next. No alt-tabbing out of the game.</figcaption>
+  </figure>
 
   <footer>
     Base Analytics &amp; Python Unit · Stationeers mods · Windows · single player<br>
