@@ -82,6 +82,10 @@
     color:var(--orange); display:grid; place-items:center; font-size:13px; font-weight:700}
   @media(min-width:680px){ .tag{font-size:19px} h1{font-size:40px} }
 
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.88em;
+    background:var(--panel2); border:1px solid var(--edge); border-radius:5px; padding:1px 6px; color:#e6edf3}
+  .cmd{display:block; margin-top:6px; overflow-x:auto; white-space:nowrap}
+
   /* twitch + download buttons */
   .watch{margin:18px 0 0; font-size:15px}
   .watch a{display:inline-flex; align-items:center; gap:8px; color:#c6b3ff;
@@ -186,6 +190,27 @@
     <img src="img/f8-panel.png" alt="The in-game F8 panel, Overview tab: a 65 C base health grade, a power summary, air and pipes, your vitals, a numbered Fix Now list with distances, and Build Next suggestions.">
     <figcaption>The F8 panel, in-game — a health grade, what to fix first (each with a distance to walk), and what to build next. No alt-tabbing out of the game.</figcaption>
   </figure>
+
+  <!-- ================= REQUIREMENTS / INSTALL ================= -->
+  <h2>Getting it running</h2>
+  <div class="card">
+    <h3>✅ What you need</h3>
+    <ul class="feat">
+      <li><b>Stationeers</b> on <b>Windows</b> (Steam) — single player.</li>
+      <li><b>BepInEx 5.4.23.6</b> + <b>StationeersLaunchPad 1.3.0</b> — the mod loader and manager. <b>You don't install these by hand:</b> the installer included with each mod adds them automatically if they're missing.</li>
+      <li>A <b>web browser</b> (any modern one) — only for the optional dashboards. The in-game F8 panel works without it.</li>
+    </ul>
+  </div>
+
+  <p>Each download is a <code>.zip</code> with a one-line installer. For <b>each</b> mod:</p>
+  <ol class="steps">
+    <li><b>Download</b> the latest release <code>.zip</code> from GitHub (the download buttons above) and unzip it anywhere — your Desktop is fine.</li>
+    <li><b>Close Stationeers.</b></li>
+    <li>Inside the unzipped folder, right-click an empty space → <b>Open in Terminal</b>, then run:
+      <code class="cmd">powershell -ExecutionPolicy Bypass -File .\install.ps1</code></li>
+    <li>Start the game, and in the <b>StationeersLaunchPad</b> window make sure the mod is <b>enabled</b>.</li>
+  </ol>
+  <div class="note">The first launch after BepInEx is installed takes a little longer — that's normal. Prefer to do it by hand? Each mod's GitHub README has manual steps too.</div>
 
   <footer>
     <div class="flinks">
